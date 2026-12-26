@@ -3,622 +3,312 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BIT RNG</title>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;color:white;font-family:Arial,sans-serif;
- background:radial-gradient(circle at center,#49300c,#151026 55%,#050510);
- min-height:100vh;overflow-x:hidden;
+ margin:0;background:radial-gradient(circle at top,#35205d,#100b20 65%);
+ color:white;font-family:Arial,sans-serif;text-align:center;
+ min-height:100vh;overflow-x:hidden
 }
-#coins{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .coin{
- position:absolute;top:-60px;color:#fff2a0;
- background:linear-gradient(135deg,#ffe45b,#e58a00);
- border:2px solid #ffda43;border-radius:50%;
- width:42px;height:42px;display:grid;place-items:center;
- font-size:23px;font-weight:bold;
- box-shadow:0 0 18px #ffb000;
- animation:fall linear infinite;
+ position:fixed;top:-40px;color:#ffc928;font-size:28px;
+ animation:fall linear infinite;pointer-events:none;z-index:0
 }
-@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
-
-header{
- display:flex;justify-content:space-between;align-items:center;
- flex-wrap:wrap;padding:18px;gap:12px;position:relative;z-index:2;
-}
-.wallet,.boost,.panel{
- background:#100d20e8;border:2px solid #a98ac8;
- border-radius:16px;padding:12px 18px;
- box-shadow:0 0 15px #8e39ff33;
-}
-.wallet{font-size:25px;color:#ffcf39;font-weight:bold}
-.boost{margin-top:10px;color:#c98aff;font-weight:bold}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-button{
- cursor:pointer;color:white;font-weight:bold;
- border:1px solid #a77ad4;border-radius:12px;
- background:#211431;padding:12px 16px;
-}
-button:hover{filter:brightness(1.3)}
-button:disabled{opacity:.5;cursor:not-allowed}
-
-main{position:relative;z-index:1}
-.stage{
- height:480px;display:flex;justify-content:center;
- align-items:center;position:relative;
-}
-.orbit{
- position:absolute;width:480px;height:130px;
- border:3px solid #ffd34b;border-radius:50%;
- transform:rotate(-15deg);box-shadow:0 0 20px #ffb500;
- animation:spin 8s linear infinite;
-}
-@keyframes spin{to{transform:rotate(345deg)}}
-.platform{
- position:absolute;bottom:25px;width:65%;height:80px;
- border-radius:50%;background:radial-gradient(#ffdb65,#633b0d,#151020);
- border:5px solid #ffcc42;box-shadow:0 0 35px #ffae00;
-}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+header{padding:20px;position:relative;z-index:1}
+h1{color:#ffd34e;font-size:38px;text-shadow:0 0 15px gold}
+main{position:relative;z-index:1;max-width:700px;margin:auto;padding:10px}
 .avatar{
- position:relative;width:180px;height:300px;
- display:flex;flex-direction:column;align-items:center;
- filter:drop-shadow(0 0 15px #ffe5a0);
- z-index:2;
+ width:100px;height:155px;margin:15px auto;position:relative
 }
-.head{
- width:78px;height:78px;background:#92929b;
- border:3px solid #ccc;border-radius:15px;
+.head{width:48px;height:48px;background:#aaa;margin:auto;border-radius:4px}
+.body{width:55px;height:65px;background:#888;margin:auto}
+.legs{display:flex;justify-content:center;gap:7px}
+.legs div{width:22px;height:40px;background:#777}
+.arms{position:absolute;top:55px;left:0;right:0;
+ display:flex;justify-content:space-between}
+.arms div{width:18px;height:65px;background:#888}
+.panel{
+ background:#ffffff12;border:1px solid #ffffff30;
+ border-radius:16px;padding:18px;margin:12px 0
 }
-.body{
- width:135px;height:130px;background:#858590;
- border:3px solid #ccc;border-radius:8px;margin-top:3px;
+button{
+ border:0;border-radius:10px;padding:12px 17px;margin:5px;
+ background:#7651bd;color:white;font-weight:bold;cursor:pointer
 }
-.arms{
- position:absolute;top:82px;width:190px;
- display:flex;justify-content:space-between;
+button:hover{filter:brightness(1.2)}
+.roll{background:linear-gradient(90deg,#ffb52e,#ffdf63);
+ color:#321b00;font-size:25px;padding:16px 55px}
+.result{font-size:25px;font-weight:bold;min-height:38px;margin:12px}
+.gold{color:#ffd34e}
+input{padding:11px;border-radius:8px;border:0;max-width:180px}
+.small{font-size:13px;color:#bbb}
+#updatePanel{
+ display:none;position:fixed;inset:0;background:#000c;
+ z-index:20;justify-content:center;align-items:center;padding:15px
 }
-.arm{
- width:48px;height:130px;background:#858590;
- border:3px solid #ccc;border-radius:8px;
+.updateBox{
+ background:#24183d;border:2px solid gold;border-radius:18px;
+ padding:25px;width:100%;max-width:400px
 }
-.legs{display:flex;gap:8px;margin-top:3px}
-.leg{
- width:60px;height:110px;background:#858590;
- border:3px solid #ccc;border-radius:8px;
-}
-
-.side{
- display:flex;justify-content:space-between;
- position:absolute;top:35%;width:100%;padding:15px;
- pointer-events:none;
-}
-.panel{pointer-events:auto;background:#100d20ed}
-.panel h3{margin:0 0 8px;color:#ffd45c}
-.history{font-size:13px;line-height:1.8}
-.timer{font-size:22px;color:#ffda32}
-
-.result{
- position:absolute;top:10px;left:50%;
- transform:translateX(-50%);
- background:#100d20;border:2px solid #d4a0ff;
- border-radius:15px;padding:12px 20px;
- text-align:center;opacity:0;transition:.3s;
- z-index:4;min-width:220px;
-}
-.result.show{opacity:1}
-
-.bottom{
- display:flex;justify-content:center;
- gap:15px;flex-wrap:wrap;padding:15px;
-}
-.roll{
- background:linear-gradient(135deg,#008cff,#1236c9);
- border:3px solid #70c8ff;border-radius:30px;
- font-size:38px;padding:18px 65px;
- box-shadow:0 0 25px #008cff;
- min-width:280px;
-}
-.music{
- position:fixed;bottom:15px;left:15px;z-index:5;
-}
-.modal{
- display:none;position:fixed;inset:0;
- background:#000c;z-index:10;
- align-items:center;justify-content:center;padding:15px;
-}
-.modal.open{display:flex}
-.modal-content{
- background:#151024;border:2px solid #b78ae6;
- border-radius:18px;padding:22px;
- width:min(650px,100%);max-height:85vh;overflow:auto;
-}
-.modal-content h2{color:#ffd45c}
-.items{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
- gap:12px;
-}
-.item{
- background:#251936;border:1px solid #8060a3;
- padding:13px;border-radius:12px;
-}
-.item h3{margin-top:0}
-.item button{width:100%;margin-top:8px}
-input{
- background:#090815;color:white;border:1px solid #9871bb;
- border-radius:8px;padding:12px;min-width:0;
-}
-.common{color:#ddd}
-.uncommon{color:#70e6a3}
-.rare{color:#d36bff}
-.epic{color:#4bcaff}
-.legendary{color:#ffd34d}
-.mythic{color:#ff6b8e}
-@media(max-width:650px){
- .stage{height:400px}
- .side{top:auto;bottom:0;padding:8px}
- .panel{padding:8px;font-size:12px}
- .history{font-size:10px}
- .avatar{transform:scale(.8)}
- .orbit{width:90%;height:120px}
- .roll{width:90%;font-size:30px;padding:15px}
- nav button{padding:9px}
-}
+ul{text-align:left;line-height:2}
 </style>
 </head>
-
 <body>
-<div id="coins"></div>
 
 <header>
- <div>
-  <div class="wallet">🟡 <span id="balance">0</span> COINS</div>
-  <div class="boost" id="boost">⚡ ロール速度：通常</div>
- </div>
-
- <nav>
-  <button onclick="openModal('dex')">📊 図鑑</button>
-  <button onclick="openModal('history')">🕘 履歴</button>
-  <button onclick="openModal('shop')">🛒 ショップ</button>
-  <button onclick="openModal('codes')">🎟️ コード</button>
- </nav>
+<h1>BIT RNG</h1>
+<p>Roll your own destiny!</p>
 </header>
 
 <main>
- <div class="stage">
-  <div class="orbit"></div>
-  <div class="platform"></div>
+<div class="panel">
+<div class="avatar">
+ <div class="head"></div>
+ <div class="arms"><div></div><div></div></div>
+ <div class="body"></div>
+ <div class="legs"><div></div><div></div></div>
+</div>
 
-  <div class="avatar">
-   <div class="head"></div>
-   <div class="body"></div>
-   <div class="arms">
-    <div class="arm"></div>
-    <div class="arm"></div>
-   </div>
-   <div class="legs">
-    <div class="leg"></div>
-    <div class="leg"></div>
-   </div>
-  </div>
+<div class="result" id="result">ROLL START!</div>
+<button class="roll" onclick="roll()">ROLL</button>
+<p class="small" id="rollStatus">3秒ごとに結果が出るよ！</p>
+</div>
 
-  <div class="result" id="result">ROLLしてみよう！</div>
+<div class="panel">
+<h2>🪙 COINS</h2>
+<h2 class="gold" id="coins">0</h2>
+<p class="small">1分ごとに1コイン獲得</p>
+</div>
 
-  <div class="side">
-   <div class="panel history">
-    <h3>✨ 最近の排出</h3>
-    <div id="recent">まだ記録がありません</div>
-   </div>
+<div class="panel">
+<h2>🛒 SHOP</h2>
+<button onclick="buyLuck()">🍀 運UP (50)</button>
+<button onclick="buyTriple()">🎲 3連ロール (100)</button>
+<button onclick="buyAuto()">⚡ オートロール (200)</button>
+<p id="shopStatus" class="small"></p>
+</div>
 
-   <div class="panel">
-    <h3>🕒 次のコイン</h3>
-    <div class="timer" id="timer">1:00</div>
-    <hr>
-    <h3>合計コイン</h3>
-    🟡 <b id="total">0</b>
-   </div>
-  </div>
- </div>
+<div class="panel">
+<h2>🎁 CODE</h2>
+<input id="codeInput" placeholder="コードを入力">
+<button onclick="redeem()">交換</button>
+<p id="codeMessage"></p>
+</div>
 
- <div class="bottom">
-  <button class="roll" id="roll" onclick="roll()">⟳ ROLL</button>
- </div>
+<div class="panel">
+<h2>📖 AURA DEX</h2>
+<div id="dex"></div>
+</div>
 
- <div class="bottom">
-  <button onclick="toggleAuto()" id="autoBtn">🔁 オートロール：OFF</button>
- </div>
+<div class="panel">
+<h2>📜 ROLL HISTORY</h2>
+<div id="history"></div>
+</div>
+
+<div class="panel">
+<h2>⚙️ MENU</h2>
+<button onclick="toggleMusic()">🎵 BGM ON/OFF</button>
+<button onclick="showUpdate()">🔔 アップデート通知</button>
+<button onclick="showUpdate()">📜 アップデート内容</button>
+</div>
 </main>
 
-<button class="music" onclick="toggleMusic()" id="musicBtn">
- ♫ BGM：OFF
-</button>
-
-<div class="modal" id="modal">
- <div class="modal-content">
-  <button onclick="closeModal()" style="float:right">✕ 閉じる</button>
-  <h2 id="modalTitle">メニュー</h2>
-  <div id="modalBody"></div>
- </div>
+<div id="updatePanel">
+<div class="updateBox">
+<h2 class="gold">✨ UPDATE Ver.2 ✨</h2>
+<h3>新オーラ3種類追加！</h3>
+<ul>
+<li>🌌 Heven : 1 / 520</li>
+<li>👑 King : 1 / 1,650,000</li>
+<li>🍀 Luckyboy : 1 / 150</li>
+</ul>
+<p>アップデートを楽しんでね！</p>
+<button onclick="closeUpdate()">閉じる</button>
+</div>
 </div>
 
 <script>
 const AURAS=[
- {name:"ノーマル",chance:10,rarity:"common"},
- {name:"グリーン",chance:25,rarity:"uncommon"},
- {name:"レア",chance:100,rarity:"rare"},
- {name:"エピック",chance:1000,rarity:"epic"},
- {name:"レジェンダリー",chance:10000,rarity:"legendary"},
- {name:"ミシック",chance:100000,rarity:"mythic"},
- {name:"ビットゴッド",chance:1000000,rarity:"mythic"}
+{name:"ノーマル",chance:10,color:"#eeeeee"},
+{name:"グリーン",chance:25,color:"#55ff88"},
+{name:"レア",chance:100,color:"#55aaff"},
+{name:"エピック",chance:1000,color:"#cc66ff"},
+{name:"レジェンダリー",chance:10000,color:"#ffbb33"},
+{name:"ミシック",chance:100000,color:"#ff55bb"},
+{name:"ビットゴッド",chance:1000000,color:"#ffee55"},
+{name:"Heven",chance:520,color:"#65e5ff"},
+{name:"King",chance:1650000,color:"#ffd700"},
+{name:"Luckyboy",chance:150,color:"#39ff88"}
 ];
 
-const SHOP=[
- {id:"luck",name:"🍀 ラッキーブースト",price:50,
- desc:"10分間、レア以上の排出率アップ"},
- {id:"triple",name:"🎰 3回同時ロール",price:120,
- desc:"1回で3つのオーラを抽選"},
- {id:"auto",name:"🔁 オートロール",price:200,
- desc:"自動でロールを繰り返す"}
-];
-
-let state={
- coins:0,
- history:[],
- counts:{},
- owned:[],
- redeemed:[],
- triple:false,
- autoOwned:false,
- auto:false,
- luckUntil:0,
- speedUntil:0,
+let state=JSON.parse(localStorage.getItem("bitrng_v2")||"null")||{
+ coins:0,history:[],found:[],codes:[],
+ triple:false,auto:false,luckUntil:0,
  lastCoin:Date.now()
 };
 
-function load(){
- try{
-  const s=JSON.parse(localStorage.getItem("bitrng_save"));
-  if(s)state={...state,...s};
- }catch(e){}
-}
+let rolling=false;
+let music=false;
+let audio=null;
 
 function save(){
- localStorage.setItem("bitrng_save",JSON.stringify(state));
+ localStorage.setItem("bitrng_v2",JSON.stringify(state));
  updateUI();
 }
 
 function updateUI(){
- document.getElementById("balance").textContent=state.coins;
- document.getElementById("total").textContent=state.coins;
-
- let left=Math.max(0,60000-(Date.now()-state.lastCoin));
- document.getElementById("timer").textContent=
-  `${Math.floor(left/60000)}:${String(Math.ceil(left%60000/1000)).padStart(2,"0")}`;
-
- let b=[];
- if(state.speedUntil>Date.now())
-  b.push("⚡ 速度25%UP 残り "+fmt(state.speedUntil-Date.now()));
- if(state.luckUntil>Date.now())
-  b.push("🍀 ラッキー 残り "+fmt(state.luckUntil-Date.now()));
-
- document.getElementById("boost").textContent=b.join(" | ")||"⚡ ロール速度：通常";
-
- document.getElementById("autoBtn").textContent=
-  "🔁 オートロール："+(state.auto?"ON":"OFF");
-
- document.getElementById("recent").innerHTML=
-  state.history.slice(0,5).map(x=>
-   `<div class="${x.rarity}">★ ${esc(x.name)} (${x.odds})</div>`
-  ).join("")||"まだ記録がありません";
+ document.getElementById("coins").textContent=state.coins;
+ document.getElementById("dex").innerHTML=AURAS.map(a=>
+ `<p style="color:${a.color}">${state.found.includes(a.name)?"✅":"❔"} ${state.found.includes(a.name)?a.name:"???"} <span class="small">1 / ${a.chance.toLocaleString()}</span></p>`
+ ).join("");
+ document.getElementById("history").innerHTML=
+ state.history.slice(0,15).map(x=>`<p>${x}</p>`).join("")||"まだ記録がないよ！";
+ document.getElementById("shopStatus").textContent=
+ `運UP：${Date.now()<state.luckUntil?"有効":"なし"} / 3連：${state.triple?"購入済":"未購入"} / オート：${state.auto?"ON":"OFF"}`;
 }
 
-function fmt(ms){
- let s=Math.ceil(ms/1000);
- return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
-}
-
-function esc(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function chooseAura(){
- let weights=AURAS.map((a,i)=>
-  1/a.chance*(state.luckUntil>Date.now()&&i>=2?2.5:1)
- );
- let total=weights.reduce((a,b)=>a+b,0);
- let r=Math.random()*total;
-
- for(let i=0;i<AURAS.length;i++){
-  r-=weights[i];
-  if(r<=0)return AURAS[i];
+function getAura(){
+ let luck=Date.now()<state.luckUntil?2.5:1;
+ let sorted=[...AURAS].sort((a,b)=>b.chance-a.chance);
+ for(let a of sorted){
+   if(Math.random()<Math.min(1,luck/a.chance))return a;
  }
  return AURAS[0];
 }
 
-let rolling=false;
-
 function roll(){
  if(rolling)return;
- if(state.auto===false && state.autoOwned===false && autoRequested){
-  return;
- }
- doRoll(state.triple?3:1);
-}
-
-let autoRequested=false;
-
-function doRoll(n){
- if(rolling)return;
-
  rolling=true;
- let btn=document.getElementById("roll");
- btn.disabled=true;
- btn.textContent="ROLLING...";
- document.getElementById("result").classList.remove("show");
+ document.getElementById("rollStatus").textContent="Rolling...";
+ document.getElementById("result").textContent="？？？";
 
- let delay=state.speedUntil>Date.now()?2250:3000;
+ let speed=Date.now()<state.speedUntil?2250:3000;
 
  setTimeout(()=>{
-  let got=[];
+   let count=state.triple?3:1;
+   let results=[];
+   for(let i=0;i<count;i++)results.push(getAura());
 
-  for(let i=0;i<n;i++){
-   let a=chooseAura();
-   got.push(a);
+   let best=results.reduce((a,b)=>a.chance>b.chance?a:b);
+   state.found=[...new Set([...state.found,...results.map(x=>x.name)])];
 
-   state.history.unshift({
-    name:a.name,
-    odds:"1 / "+a.chance.toLocaleString(),
-    rarity:a.rarity,
-    time:Date.now()
+   results.forEach(a=>{
+     state.history.unshift(`${a.name} (1/${a.chance.toLocaleString()})`);
    });
+   state.history=state.history.slice(0,50);
 
-   state.counts[a.name]=(state.counts[a.name]||0)+1;
+   document.getElementById("result").innerHTML=
+   results.map(a=>`<span style="color:${a.color}">${a.name}</span>`).join(" + ");
 
-   if(!state.owned.includes(a.name))
-    state.owned.push(a.name);
-  }
+   document.getElementById("rollStatus").textContent=
+   "最高レア：" + best.name;
 
-  state.history=state.history.slice(0,200);
-
-  document.getElementById("result").innerHTML=
-   got.map(a=>
-    `<div class="${a.rarity}" style="font-size:22px">
-     ✨ ${esc(a.name)} オーラ
-     <small style="color:white">(1 / ${a.chance.toLocaleString()})</small>
-    </div>`
-   ).join("<hr>");
-
-  document.getElementById("result").classList.add("show");
-
-  rolling=false;
-  btn.disabled=false;
-  btn.textContent="⟳ ROLL";
-
-  save();
-
-  if(state.auto){
-   setTimeout(()=>{if(state.auto)roll()},400);
-  }
- },delay);
+   save();
+   rolling=false;
+ },speed);
 }
 
-function openModal(type){
- let body=document.getElementById("modalBody");
- let title=document.getElementById("modalTitle");
-
- if(type==="shop"){
-  title.textContent="🛒 ショップ";
-  body.innerHTML=`
-   <p>コインを使って強化しよう！</p>
-   <div class="items">
-    ${SHOP.map(x=>`
-     <div class="item">
-      <h3>${x.name}</h3>
-      <p>${x.desc}</p>
-      <p>🟡 ${x.price} コイン</p>
-      <button onclick="buy('${x.id}')">購入する</button>
-     </div>
-    `).join("")}
-   </div>`;
- }
-
- if(type==="dex"){
-  title.textContent="📊 オーラ図鑑";
-  body.innerHTML=`
-   <p>発見数：${state.owned.length}/${AURAS.length}</p>
-   <div class="items">
-    ${AURAS.map(a=>{
-     let got=state.owned.includes(a.name);
-     return `<div class="item">
-      <h3 class="${a.rarity}">${got?"✨ "+a.name:"🔒 ???"}</h3>
-      <p>確率：1 / ${a.chance.toLocaleString()}</p>
-      <p>${got?"獲得回数："+state.counts[a.name]:"未発見"}</p>
-     </div>`;
-    }).join("")}
-   </div>`;
- }
-
- if(type==="history"){
-  title.textContent="🕘 排出履歴";
-  body.innerHTML=state.history.length?
-   state.history.map((x,i)=>`
-    <p class="${x.rarity}">
-     ${i+1}. ✨ ${esc(x.name)} (${x.odds})
-     <small style="color:#aaa">${new Date(x.time).toLocaleString()}</small>
-    </p>
-   `).join(""):"まだロールしていません。";
- }
-
- if(type==="codes"){
-  title.textContent="🎟️ コード";
-  body.innerHTML=`
-   <p>コードを入力してください。</p>
-   <input id="codeInput" placeholder="コードを入力">
-   <button onclick="redeem()">使用</button>
-   <p id="codeMsg"></p>
-  `;
- }
-
- document.getElementById("modal").classList.add("open");
-}
-
-function closeModal(){
- document.getElementById("modal").classList.remove("open");
-}
-
-function buy(id){
- let x=SHOP.find(a=>a.id===id);
- if(!x)return;
-
- if(state.coins<x.price){
-  alert("コインが足りません！");
-  return;
- }
-
- if(id==="triple"&&state.triple){
-  alert("購入済みです！");
-  return;
- }
-
- if(id==="auto"&&state.autoOwned){
-  alert("購入済みです！");
-  return;
- }
-
- state.coins-=x.price;
-
- if(id==="luck"){
-  state.luckUntil=Math.max(Date.now(),state.luckUntil)+600000;
- }
-
- if(id==="triple")state.triple=true;
- if(id==="auto")state.autoOwned=true;
-
+function buyLuck(){
+ if(state.coins<50)return alert("コインが足りない！");
+ state.coins-=50;
+ state.luckUntil=Date.now()+600000;
  save();
- openModal("shop");
+}
+
+function buyTriple(){
+ if(state.triple)return alert("購入済み！");
+ if(state.coins<100)return alert("コインが足りない！");
+ state.coins-=100;
+ state.triple=true;
+ save();
+}
+
+function buyAuto(){
+ if(state.auto)return alert("購入済み！");
+ if(state.coins<200)return alert("コインが足りない！");
+ state.coins-=200;
+ state.auto=true;
+ save();
 }
 
 function redeem(){
- let input=document.getElementById("codeInput");
- let msg=document.getElementById("codeMsg");
- let c=input.value.trim().toUpperCase();
-
- if(!c){msg.textContent="コードを入力してください";return}
- if(state.redeemed.includes(c)){
-  msg.textContent="このコードは使用済みです";
+ let code=document.getElementById("codeInput").value.trim().toUpperCase();
+ if(state.codes.includes(code)){
+  document.getElementById("codeMessage").textContent="使用済みのコードです！";
   return;
  }
-
- if(c==="HELLO"){
+ if(code==="HELLO"){
   state.coins+=5;
-  msg.textContent="成功！5コイン獲得！";
- }
- else if(c==="GRANDE"){
+ }else if(code==="GRANDE"){
   state.coins+=7;
-  msg.textContent="成功！7コイン獲得！";
- }
- else if(c==="SUPER"){
-  state.speedUntil=Math.max(Date.now(),state.speedUntil)+300000;
-  msg.textContent="成功！5分間ロール速度25%UP！";
- }
- else{
-  msg.textContent="無効なコードです";
-  return;
- }
-
- state.redeemed.push(c);
- save();
-}
-
-function toggleAuto(){
- if(!state.autoOwned){
-  alert("オートロールはショップで購入してください！");
-  return;
- }
- state.auto=!state.auto;
- save();
- if(state.auto&&!rolling)roll();
-}
-
-function tick(){
- let now=Date.now();
-
- if(now-state.lastCoin>=60000){
-  let earned=Math.floor((now-state.lastCoin)/60000);
-  state.coins+=earned;
-  state.lastCoin+=earned*60000;
-  save();
+ }else if(code==="SUPER"){
+  state.speedUntil=Date.now()+300000;
  }else{
-  updateUI();
+  document.getElementById("codeMessage").textContent="コードが違います！";
+  return;
  }
-
- if(state.auto&&!rolling)roll();
+ state.codes.push(code);
+ document.getElementById("codeMessage").textContent="交換成功！";
+ save();
 }
 
-// BGM：オリジナルの簡単な電子音
-let audioCtx=null;
-let musicOn=false;
-let musicTimer=null;
+function showUpdate(){
+ document.getElementById("updatePanel").style.display="flex";
+}
+
+function closeUpdate(){
+ document.getElementById("updatePanel").style.display="none";
+}
 
 function toggleMusic(){
- musicOn=!musicOn;
- document.getElementById("musicBtn").textContent=
-  "♫ BGM："+(musicOn?"ON":"OFF");
-
- if(musicOn){
-  try{
-   audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
-   audioCtx.resume();
-
-   let notes=[392,440,523,440,349,392];
-   let i=0;
-
-   function play(){
-    if(!musicOn)return;
-    let o=audioCtx.createOscillator();
-    let g=audioCtx.createGain();
-    o.type="sine";
-    o.frequency.value=notes[i++%notes.length];
-    g.gain.setValueAtTime(.0001,audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.04);
-    g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.32);
-    o.connect(g);g.connect(audioCtx.destination);
-    o.start();o.stop(audioCtx.currentTime+.34);
-    musicTimer=setTimeout(play,430);
-   }
-   play();
-  }catch(e){musicOn=false}
- }else{
-  clearTimeout(musicTimer);
+ if(!audio){
+  audio=new (window.AudioContext||window.webkitAudioContext)();
  }
+ music=!music;
+ if(music)playMusic();
 }
 
-function makeCoins(){
- let root=document.getElementById("coins");
-
- for(let i=0;i<25;i++){
-  let e=document.createElement("div");
-  e.className="coin";
-  e.textContent="₿";
-  e.style.left=Math.random()*100+"%";
-  e.style.animationDuration=(8+Math.random()*12)+"s";
-  e.style.animationDelay=(-Math.random()*18)+"s";
-  root.appendChild(e);
- }
+function playMusic(){
+ if(!music)return;
+ let osc=audio.createOscillator();
+ let gain=audio.createGain();
+ osc.type="sine";
+ osc.frequency.value=440+Math.random()*300;
+ gain.gain.value=0.035;
+ osc.connect(gain);
+ gain.connect(audio.destination);
+ osc.start();
+ osc.stop(audio.currentTime+0.18);
+ setTimeout(playMusic,350);
 }
 
-load();
-makeCoins();
+setInterval(()=>{
+ if(Date.now()-state.lastCoin>=60000){
+  let amount=Math.floor((Date.now()-state.lastCoin)/60000);
+  state.coins+=amount;
+  state.lastCoin+=amount*60000;
+  save();
+ }
+},1000);
+
+setInterval(()=>{
+ if(state.auto&&!rolling)roll();
+},1000);
+
+for(let i=0;i<18;i++){
+ let c=document.createElement("div");
+ c.className="coin";
+ c.textContent="₿";
+ c.style.left=Math.random()*100+"%";
+ c.style.animationDuration=(5+Math.random()*10)+"s";
+ c.style.animationDelay=(-Math.random()*10)+"s";
+ document.body.appendChild(c);
+}
+
 updateUI();
-setInterval(tick,1000);
-
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeModal();
-});
 </script>
 </body>
 </html>

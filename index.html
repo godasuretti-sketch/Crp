@@ -245,13 +245,17 @@ input{
 
 <script>
 const AURAS=[
- {name:"ノーマル",chance:10,rarity:"common"},
- {name:"グリーン",chance:25,rarity:"uncommon"},
- {name:"レア",chance:100,rarity:"rare"},
- {name:"エピック",chance:1000,rarity:"epic"},
- {name:"レジェンダリー",chance:10000,rarity:"legendary"},
- {name:"ミシック",chance:100000,rarity:"mythic"},
- {name:"ビットゴッド",chance:1000000,rarity:"mythic"}
+ {name:"Wisp",chance:10,rarity:"common"},
+ {name:"Plactal",chance:25,rarity:"uncommon"},
+ {name:"Reborn",chance:100,rarity:"rare"},
+ {name:"Luckyboy",chance:150,rarity:"rare"}
+ {name:"Heven",chance:520,rarity:"legendary"},
+ {name:"SUPER",chance:1000,rarity:"legendary"},
+ {name:"GRANDE",chance:10000,rarity:"Mythic"},
+ {name:"Clown",chance:100000,rarity:"Secret"},
+ {name:"Bitgod",chance:1000000,rarity:"Eternal"},
+ {name:"King",chance:1650000,rarity:"Divine"},
+
 ];
 
 const SHOP=[
@@ -619,6 +623,68 @@ setInterval(tick,1000);
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape")closeModal();
 });
+</script>
+ <style>
+.update-buttons {
+  margin: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.update-buttons button {
+  background: #7651bd;
+  color: white;
+  border: 1px solid gold;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#updatePanel {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000c;
+  z-index: 99999;
+  justify-content: center;
+  align-items: center;
+}
+.updateBox {
+  background: #24183d;
+  border: 2px solid gold;
+  border-radius: 18px;
+  padding: 25px;
+  color: white;
+  text-align: center;
+  width: 85%;
+  max-width: 400px;
+}
+</style>
+
+<div class="update-buttons">
+  <button onclick="showUpdate()">🔔 アップデート通知</button>
+  <button onclick="showUpdate()">📜 アップデート内容</button>
+</div>
+
+<div id="updatePanel">
+  <div class="updateBox">
+    <h2 style="color:gold">✨ UPDATE Ver.2 ✨</h2>
+    <p>新オーラ3種類追加！</p>
+    <p>🌌 Heven：1 / 520</p>
+    <p>👑 King：1 / 1,650,000</p>
+    <p>🍀 Luckyboy：1 / 150</p>
+    <p>新しいアップデートを楽しんでね！</p>
+    <button onclick="closeUpdate()">閉じる</button>
+  </div>
+</div>
+
+<script>
+function showUpdate() {
+  document.getElementById("updatePanel").style.display = "flex";
+}
+function closeUpdate() {
+  document.getElementById("updatePanel").style.display = "none";
+}
 </script>
 </body>
 </html>
